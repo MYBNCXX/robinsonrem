@@ -17,7 +17,6 @@ import { Footer, Marquee, Steps } from './components/Sections';
 import ProfileCard from './components/ProfileCard';
 import Modal from './components/Modal';
 import { ToastProvider, useToast } from './components/Toast';
-import Brand from './components/Brand';
 
 const EASE = [0.16, 1, 0.3, 1];
 const HOURS = Array.from({ length: 13 }, (_, i) => String(i + 9).padStart(2, '0') + ':00');
@@ -188,6 +187,14 @@ function App() {
     return map;
   }, [D]);
 
+  const heroPhotos = useMemo(() => {
+    if (!D) return [];
+    const withPhoto = D.profiles.filter(x => x.photo);
+    return [...withPhoto.filter(x => x.available !== false), ...withPhoto.filter(x => x.available === false)]
+      .slice(0, 4)
+      .map(x => ({ src: cdn(x.photo, 420), name: x.name }));
+  }, [D]);
+
   const heroStats = useMemo(() => {
     if (!D) return { profiles: 0, available: 0, rating: 0, reviews: 0 };
     let sum = 0, n = 0;
@@ -244,15 +251,7 @@ function App() {
       </div>
     </div>
   );
-  if (!D) return (
-    <div id="load">
-      <div className="loader">
-        <span className="brand-mark big"><Brand size={26} /></span>
-        <span className="loader-bar"><i /></span>
-        <span className="loader-txt">Nos profils</span>
-      </div>
-    </div>
-  );
+  if (!D) return null;
 
   const p = m ? D.profiles.find(x => x.id === m.id) : null;
   const st = p ? revStats[p.id] : null;
@@ -309,11 +308,7 @@ function App() {
       <Progress />
       <Nav admin={admin} />
       {!admin && (
-        <>
-          <Hero stats={heroStats} onExplore={() => goTo('profils')} onSteps={() => goTo('etapes')} />
-          <Marquee names={D.profiles.filter(x => x.available !== false).map(x => x.name)} />
-          <Steps />
-        </>
+        <Hero stats={heroStats} photos={heroPhotos} onExplore={() => goTo('profils')} onSteps={() => goTo('etapes')} />
       )}
 
       {admin ? (
@@ -390,6 +385,8 @@ function App() {
               </div>
             )}
           </section>
+          <Steps />
+          <Marquee names={D.profiles.filter(x => x.available !== false).map(x => x.name)} />
           <Footer onExplore={() => goTo('profils')} />
         </main>
       )}

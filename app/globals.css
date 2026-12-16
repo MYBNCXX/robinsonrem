@@ -277,17 +277,8 @@ p { text-wrap: pretty; }
 .check i { font-style: normal; font-weight: 500; color: var(--muted); }
 
 /* ============================================================
-   Chargement & états pleine page
+   États pleine page
    ============================================================ */
-#load { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: var(--bg); }
-.loader { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.loader .brand-mark.big { animation: np-breath 2.2s var(--e) infinite; }
-.loader-bar { width: 120px; height: 2px; border-radius: 99px; background: var(--line); overflow: hidden; position: relative; }
-.loader-bar i { position: absolute; inset: 0; width: 45%; border-radius: 99px; background: linear-gradient(90deg, transparent, var(--gold), transparent); animation: np-slide 1.3s ease-in-out infinite; }
-.loader-txt { font-size: .68rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
-@keyframes np-breath { 50% { transform: scale(1.08); box-shadow: 0 16px 44px -14px color-mix(in srgb, var(--gold) 65%, transparent); } }
-@keyframes np-slide { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
-
 .state-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .state-card {
   max-width: 400px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;

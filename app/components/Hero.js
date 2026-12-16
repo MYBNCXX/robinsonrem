@@ -1,27 +1,13 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useInView, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import HeroShots from './HeroShots';
 
-const EASE = [0.16, 1, 0.3, 1];
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } } };
-const lineV = { hidden: { y: '118%', rotate: 2 }, show: { y: '0%', rotate: 0, transition: { duration: 1.05, ease: EASE } } };
+const fmt0 = n => Number(n || 0).toLocaleString('fr-FR');
+const fmt1 = n => Number(n || 0).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-function Counter({ to, decimals = 0 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const reduce = useReducedMotion();
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    if (reduce) { setV(to); return; }
-    const c = animate(0, to, { duration: 1.6, ease: EASE, onUpdate: x => setV(x) });
-    return () => c.stop();
-  }, [inView, to, reduce]);
-  return <span ref={ref}>{v.toLocaleString('fr-FR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</span>;
-}
-
-export default function Hero({ stats, onExplore, onSteps }) {
+export default function Hero({ stats, photos = [], onExplore, onSteps }) {
   const reduce = useReducedMotion();
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const onBtnMove = e => {
@@ -37,20 +23,18 @@ export default function Hero({ stats, onExplore, onSteps }) {
         <span className="hero-dots" /><span className="hero-grain" />
       </div>
 
-      <motion.span className="eyebrow" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-        <Sparkles size={13} /> Sélection soignée · Disponibilités en temps réel
-      </motion.span>
+      <span className="eyebrow"><Sparkles size={13} /> Sélection soignée · Disponibilités en temps réel</span>
 
-      <motion.h1 className="hero-title" variants={container} initial="hidden" animate="show">
-        <span className="line"><motion.span className="line-in" variants={lineV}>Découvrez nos profils</motion.span></span>
-        <span className="line"><motion.span className="line-in em" variants={lineV}>d’exception.</motion.span></span>
-      </motion.h1>
+      <h1 className="hero-title">
+        <span className="line"><span className="line-in">Découvrez nos profils</span></span>
+        <span className="line"><span className="line-in em">d’exception.</span></span>
+      </h1>
 
-      <motion.p className="hero-sub" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease: EASE }}>
+      <p className="hero-sub">
         Une sélection soignée, des profils présentés avec soin et une réservation simple, discrète, confirmée par notre équipe.
-      </motion.p>
+      </p>
 
-      <motion.div className="hero-cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.58, ease: EASE }}>
+      <div className="hero-cta">
         <motion.a
           className="btn btn-lg"
           href="#profils"
@@ -63,14 +47,16 @@ export default function Hero({ stats, onExplore, onSteps }) {
           Explorer les profils <ArrowRight size={18} />
         </motion.a>
         <a className="btn btn-ghost btn-lg" href="#etapes" onClick={e => { e.preventDefault(); onSteps(); }}>Comment ça marche</a>
-      </motion.div>
+      </div>
 
-      <motion.div className="stats" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.72, ease: EASE }}>
-        <div className="stat"><b><Counter to={stats.profiles} /></b><span>Profils</span></div>
-        <div className="stat"><b><Counter to={stats.available} /></b><span>Disponibles</span></div>
-        <div className="stat"><b>{stats.reviews ? <><Counter to={stats.rating} decimals={1} /><small>/5</small></> : '—'}</b><span>Note moyenne</span></div>
-        <div className="stat"><b><Counter to={stats.reviews} /></b><span>Avis clients</span></div>
-      </motion.div>
+      <HeroShots photos={photos} />
+
+      <div className="stats">
+        <div className="stat"><b>{fmt0(stats.profiles)}</b><span>Profils</span></div>
+        <div className="stat"><b>{fmt0(stats.available)}</b><span>Disponibles</span></div>
+        <div className="stat"><b>{stats.reviews ? <>{fmt1(stats.rating)}<small>/5</small></> : '—'}</b><span>Note moyenne</span></div>
+        <div className="stat"><b>{fmt0(stats.reviews)}</b><span>Avis clients</span></div>
+      </div>
     </header>
   );
 }

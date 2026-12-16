@@ -49,9 +49,8 @@
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 11; padding: 0;
   border-radius: 20px; overflow: hidden; cursor: zoom-in; background: var(--surface-2);
 }
-.gmain img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--e), transform 1.2s var(--e); }
-.gmain img.ld { opacity: 1; }
-.gmain:hover img.ld { transform: scale(1.035); }
+.gmain img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--e); }
+.gmain:hover img { transform: scale(1.035); }
 .zhint {
   position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 11px; border-radius: 99px; font-size: .7rem; font-weight: 650; color: #fff;

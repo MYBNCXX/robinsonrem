@@ -31,10 +31,10 @@ export default function ProfileCard({ p, i, rating, count, fav, onFav, onOpen })
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 26 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.94 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: reduce ? 0 : Math.min(i, 7) * 0.05 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     >
       <motion.article
         ref={ref}
@@ -50,7 +50,7 @@ export default function ProfileCard({ p, i, rating, count, fav, onFav, onOpen })
       >
         <motion.span className="spot" style={{ background: spotlight }} aria-hidden="true" />
         <div className="pimg" style={{ viewTransitionName: `pf-${slug(p.name)}` }}>
-          {p.photo && <img src={cdn(p.photo, 560)} alt={p.name} loading="lazy" decoding="async" onLoad={e => e.currentTarget.classList.add('ld')} />}
+          {p.photo && <img src={cdn(p.photo, 560)} alt={p.name} loading="lazy" decoding="async" />}
           <div className="badges">
             {p.featured && <span className="badge gold"><Star size={11} fill="currentColor" strokeWidth={0} /> Vedette</span>}
             {unavailable && <span className="badge dark">Indisponible</span>}

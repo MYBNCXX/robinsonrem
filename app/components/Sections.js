@@ -1,9 +1,6 @@
 'use client';
-import { motion } from 'motion/react';
 import { CalendarCheck, CreditCard, UserRoundSearch } from 'lucide-react';
 import Brand from './Brand';
-
-const EASE = [0.16, 1, 0.3, 1];
 
 const STEPS = [
   { n: '01', Icon: UserRoundSearch, title: 'Choisissez un profil', text: 'Parcourez la sélection, consultez les photos, les informations et les avis.' },
@@ -13,21 +10,20 @@ const STEPS = [
 
 export function Steps() {
   return (
-    <section id="etapes" className="steps-wrap" aria-label="Comment ça marche">
+    <section id="etapes" className="steps-wrap" aria-labelledby="etapes-title">
+      <div className="sec-head">
+        <div>
+          <span className="eyebrow sm">Comment ça marche</span>
+          <h2 id="etapes-title">Réserver, <em>en trois temps.</em></h2>
+        </div>
+      </div>
       <div className="steps">
-        {STEPS.map(({ n, Icon, title, text }, i) => (
-          <motion.div
-            key={n}
-            className="step"
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, ease: EASE, delay: i * 0.08 }}
-          >
+        {STEPS.map(({ n, Icon, title, text }) => (
+          <div key={n} className="step">
             <div className="step-top"><span className="step-n">{n}</span><span className="step-ico"><Icon size={18} /></span></div>
             <h3>{title}</h3>
             <p>{text}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

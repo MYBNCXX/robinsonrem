@@ -73,9 +73,41 @@
 }
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
+/* ---- Aperçu photos du hero (jusqu’à 4 photos, rotation toutes les 4 s) ---- */
+.hero-shots { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: clamp(26px, 3.6vw, 40px); }
+.hero-shots-frame {
+  position: relative; width: clamp(190px, 28vw, 244px); aspect-ratio: 16 / 10;
+  border-radius: 20px; overflow: hidden; background: var(--surface-2);
+  border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+}
+.hero-shots-frame::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 -36px 46px -24px rgba(0, 0, 0, .5);
+}
+.hero-shots-frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity .9s var(--e), transform 1.4s var(--e);
+}
+.hero-shots-frame img.on { opacity: 1; transform: scale(1); }
+.hero-shots-count {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  padding: 4px 9px; border-radius: 99px; background: rgba(12, 12, 10, .55); color: #fff;
+  font-size: .62rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; font-variant-numeric: tabular-nums;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.hero-shots-dots { display: flex; align-items: center; gap: 7px; }
+.hero-shots-dots button {
+  width: 7px; height: 7px; padding: 0; border-radius: 99px; background: color-mix(in srgb, var(--ink) 22%, transparent);
+  transition: width .35s var(--e), background-color .3s;
+}
+.hero-shots-dots button.on { width: 22px; background: var(--gold); }
+.hero-shots-dots button:hover { background: color-mix(in srgb, var(--ink) 42%, transparent); }
+.hero-shots-dots button.on:hover { background: var(--gold); }
+
 .stats {
   display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 18px clamp(20px, 4vw, 52px); margin-top: clamp(36px, 5.2vw, 60px);
+  gap: 18px clamp(20px, 4vw, 52px); margin-top: clamp(30px, 4.2vw, 50px);
 }
 .stat { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 clamp(8px, 1.4vw, 20px); }
 .stat + .stat::before {
@@ -115,7 +147,7 @@
 /* ============================================================
    Étapes
    ============================================================ */
-.steps-wrap { max-width: 1180px; margin: 0 auto; padding: clamp(60px, 8vw, 104px) clamp(16px, 3vw, 40px) 0; }
+.steps-wrap { max-width: 1180px; margin: 0 auto; padding: clamp(58px, 7.5vw, 98px) clamp(16px, 3vw, 40px); }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
 .step {
   position: relative; padding: 26px 24px 25px; border-radius: 22px; overflow: hidden;
