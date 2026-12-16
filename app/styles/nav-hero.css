@@ -74,7 +74,14 @@
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
 /* ---- Aperçu photos du hero (jusqu’à 4 photos, rotation toutes les 4 s) ---- */
-.hero-shots { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: clamp(22px, 3.2vw, 34px); }
+.hero-shots {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  margin: 0 0 clamp(18px, 2.6vw, 28px);
+  animation: np-hero-float 6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes np-hero-float { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .hero-shots { animation: none; } }
 .hero-shots-stage { position: relative; display: grid; place-items: center; padding: 20px 30px 10px; }
 .hero-shots-glow {
   position: absolute; left: 50%; top: 50%; width: min(310px, 78vw); aspect-ratio: 1; border-radius: 50%;

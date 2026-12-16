@@ -23,6 +23,8 @@ export default function Hero({ stats, photos = [], onExplore, onSteps }) {
         <span className="hero-dots" /><span className="hero-grain" />
       </div>
 
+      <HeroShots photos={photos} />
+
       <span className="eyebrow"><Sparkles size={13} /> Sélection soignée · Disponibilités en temps réel</span>
 
       <h1 className="hero-title">
@@ -48,8 +50,6 @@ export default function Hero({ stats, photos = [], onExplore, onSteps }) {
         </motion.a>
         <a className="btn btn-ghost btn-lg" href="#etapes" onClick={e => { e.preventDefault(); onSteps(); }}>Comment ça marche</a>
       </div>
-
-      <HeroShots photos={photos} />
 
       <div className="stats">
         <div className="stat"><b>{fmt0(stats.profiles)}</b><span>Profils</span></div>
