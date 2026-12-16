@@ -23,14 +23,16 @@ export default function Hero({ stats, photos = [], onExplore, onSteps }) {
         <span className="hero-dots" /><span className="hero-grain" />
       </div>
 
-      <HeroShots photos={photos} />
+      <div className="hero-head">
+        <span className="eyebrow"><Sparkles size={13} /> Sélection soignée · Disponibilités en temps réel</span>
 
-      <span className="eyebrow"><Sparkles size={13} /> Sélection soignée · Disponibilités en temps réel</span>
+        <h1 className="hero-title">
+          <span className="line"><span className="line-in">Découvrez nos profils</span></span>
+          <span className="line"><span className="line-in em">d’exception.</span></span>
+        </h1>
 
-      <h1 className="hero-title">
-        <span className="line"><span className="line-in">Découvrez nos profils</span></span>
-        <span className="line"><span className="line-in em">d’exception.</span></span>
-      </h1>
+        <HeroShots photos={photos} />
+      </div>
 
       <p className="hero-sub">
         Une sélection soignée, des profils présentés avec soin et une réservation simple, discrète, confirmée par notre équipe.
