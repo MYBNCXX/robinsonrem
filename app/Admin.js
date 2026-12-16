@@ -134,7 +134,7 @@ export default function Admin({ D, reload }) {
           <label className="flabel">Photos supplémentaires<input type="file" name="extra" accept="image/*" multiple /></label>
         </>
       ) : (
-        <label className="flabel">Montant (FCFA)<input name="price" type="number" min="0" placeholder="0" defaultValue={x?.price} required /></label>
+        <label className="flabel">Montant (€)<input name="price" type="number" min="0" placeholder="0" defaultValue={x?.price} required /></label>
       )}
     </>
   );
