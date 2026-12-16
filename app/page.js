@@ -7,8 +7,10 @@ import {
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { cdn, dayLabel, db, money, ok, rating, slug } from '../lib/db';
+import { copyText } from '../lib/copy';
 import Form from './Form';
 import Admin from './Admin';
+import Calendar from './components/Calendar';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import { Footer, Marquee, Steps } from './components/Sections';
@@ -118,7 +120,16 @@ function App() {
       const h = decodeURIComponent(location.hash);
       if (h.startsWith('#profil-')) {
         const p = D.profiles.find(x => slug(x.name) === h.slice(8));
-        if (p) { setShowReview(false); setM(prev => (prev && prev.id === p.id ? prev : { id: p.id })); return; }
+        if (p) { setShowReview(false); setM(prev => (prev && prev.id === p.id && prev.step === undefined ? prev : { id: p.id })); return; }
+      }
+      if (h.startsWith('#reserver-')) {
+        const p = D.profiles.find(x => slug(x.name) === h.slice(10));
+        if (p) {
+          setShowReview(false);
+          if (p.available === false) setM(prev => (prev && prev.id === p.id && prev.step === undefined ? prev : { id: p.id }));
+          else { setDay(''); setTicket(''); setM(prev => (prev && prev.id === p.id && prev.step !== undefined ? prev : { id: p.id, step: 1 })); }
+          return;
+        }
       }
       if (!h.startsWith('#profil-') && !h.startsWith('#admin')) setM(null);
     };
@@ -218,8 +229,9 @@ function App() {
 
   const close = useCallback(() => {
     setZoom(null); setShowReview(false); setM(null);
+    const h = location.hash;
     if (history.state?.profile) history.back();
-    else if (location.hash.startsWith('#profil-')) history.replaceState(null, '', location.pathname + location.search);
+    else if (h.startsWith('#profil-') || h.startsWith('#reserver-')) history.replaceState(history.state, '', location.pathname + location.search);
   }, []);
 
   if (error) return (
@@ -250,28 +262,9 @@ function App() {
   const d = m?.v ? D.durations.find(x => x.id === m.v.d) : null;
   const t = D.tickets.find(x => x.id === ticket) || null;
   const today = new Date().toLocaleDateString('sv-SE');
+  const maxDay = (() => { const x = new Date(); x.setDate(x.getDate() + 90); return x.toLocaleDateString('sv-SE'); })();
   const filtersActive = !!(q || cat || city || favOnly || sort !== 'reco');
   const resetFilters = () => { setQ(''); setCat(''); setCity(''); setSort('reco'); setFavOnly(false); };
-
-  const copy = async text => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await Promise.race([
-          navigator.clipboard.writeText(text),
-          new Promise((_, reject) => setTimeout(() => reject(Error('timeout')), 900)),
-        ]);
-        return true;
-      }
-    } catch {}
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      const done = document.execCommand('copy');
-      ta.remove();
-      return done;
-    } catch { return false; }
-  };
 
   const share = async () => {
     const url = `${location.origin}/p/${slug(p.name)}`;
@@ -279,7 +272,7 @@ function App() {
       try { await navigator.share({ title: p.name, text: `${p.name} — Nos profils`, url }); return; }
       catch (e) { if (e?.name === 'AbortError') return; }
     }
-    const done = await copy(url);
+    const done = await copyText(url);
     if (done) toast('Lien copié dans le presse-papiers', 'ok');
     else toast('Copie impossible — voici le lien : ' + url, 'err', 6000);
   };
@@ -426,7 +419,11 @@ function App() {
                     {p.available === false ? (
                       <div className="notice"><Info size={16} /> Ce profil n’est pas disponible pour le moment.</div>
                     ) : (
-                      <button type="button" className="btn grow" onClick={() => { setTicket(''); setDay(''); setM({ id: p.id, step: 1 }); }}><CalendarPlus size={17} /> Réserver</button>
+                      <button type="button" className="btn grow" onClick={() => {
+                        setTicket(''); setDay('');
+                        if (location.hash.startsWith('#profil-')) history.replaceState(history.state, '', '#reserver-' + slug(p.name));
+                        setM({ id: p.id, step: 1 });
+                      }}><CalendarPlus size={17} /> Réserver</button>
                     )}
                     {wa && (
                       <a className="btn btn-wa" target="_blank" rel="noreferrer" href={`https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, je suis intéressé(e) par le profil ' + p.name)}`}>
@@ -470,7 +467,10 @@ function App() {
               {m.step === 1 && (
                 <motion.div key="step1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.24, ease: EASE }}>
                   <div className="sheet-head">
-                    <button type="button" className="back" onClick={() => setM({ id: p.id, v: m.v })}><ChevronLeft size={15} /> Retour au profil</button>
+                    <button type="button" className="back" onClick={() => {
+                      if (location.hash.startsWith('#reserver-')) history.replaceState(history.state, '', '#profil-' + slug(p.name));
+                      setM({ id: p.id, v: m.v });
+                    }}><ChevronLeft size={15} /> Retour au profil</button>
                     <h2 id="sheet-title">Réserver <em>{p.name}</em></h2>
                     <StepDots step={1} />
                   </div>
@@ -480,16 +480,14 @@ function App() {
                     if (!v.time) throw Error('Choisis un créneau horaire.');
                     setM({ id: p.id, step: 2, v });
                   }}>
-                    <div className="form-grid">
-                      <label className="flabel">Durée
-                        <select name="d" defaultValue={m.v?.d || ''} required>
-                          <option value="" disabled>Choisir…</option>
-                          {D.durations.map(x => <option key={x.id} value={x.id}>{x.name} — {money(x.price)}</option>)}
-                        </select>
-                      </label>
-                      <label className="flabel">Jour
-                        <input name="day" type="date" min={today} value={day} required onChange={e => setDay(e.target.value)} />
-                      </label>
+                    <label className="flabel">Durée
+                      <select name="d" defaultValue={m.v?.d || ''} required>
+                        <option value="" disabled>Choisir…</option>
+                        {D.durations.map(x => <option key={x.id} value={x.id}>{x.name} — {money(x.price)}</option>)}
+                      </select>
+                    </label>
+                    <div className="flabel">Jour
+                      <Calendar value={day} onChange={setDay} min={today} max={maxDay} />
                     </div>
                     <div className="flabel">Heure
                       <div className="times" key={day || 'none'} role="radiogroup" aria-label="Créneau horaire">

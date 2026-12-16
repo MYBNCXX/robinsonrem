@@ -1,11 +1,11 @@
 import './globals.css';
 import { Fraunces, Manrope } from 'next/font/google';
 import SmoothScroll from './components/SmoothScroll';
+import { SITE } from '../lib/site';
 
 const display = Fraunces({ subsets: ['latin'], display: 'swap', variable: '--font-display', axes: ['opsz'] });
 const sans = Manrope({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 const TITLE = 'Nos profils — Des profils d’exception, à réserver en toute discrétion';
 const DESC = 'Découvrez une sélection soignée de profils : photos, avis, disponibilités en temps réel et réservation simple par créneau, confirmée par notre équipe.';
 

@@ -2,7 +2,7 @@
 import { useRef } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { Heart, Star } from 'lucide-react';
-import { cdn } from '../../lib/db';
+import { cdn, slug } from '../../lib/db';
 
 export default function ProfileCard({ p, i, rating, count, fav, onFav, onOpen }) {
   const reduce = useReducedMotion();
@@ -49,7 +49,7 @@ export default function ProfileCard({ p, i, rating, count, fav, onFav, onOpen })
         aria-label={`Voir le profil de ${p.name}`}
       >
         <motion.span className="spot" style={{ background: spotlight }} aria-hidden="true" />
-        <div className="pimg">
+        <div className="pimg" style={{ viewTransitionName: `pf-${slug(p.name)}` }}>
           {p.photo && <img src={cdn(p.photo, 560)} alt={p.name} loading="lazy" decoding="async" onLoad={e => e.currentTarget.classList.add('ld')} />}
           <div className="badges">
             {p.featured && <span className="badge gold"><Star size={11} fill="currentColor" strokeWidth={0} /> Vedette</span>}

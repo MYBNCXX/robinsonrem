@@ -57,7 +57,7 @@ export function Footer({ onExplore }) {
           <span className="eyebrow on-dark">Prêt(e) à réserver ?</span>
           <h2>Votre prochain moment<br /><em>commence ici.</em></h2>
           <p>Choisissez un profil, un créneau — nous nous occupons du reste.</p>
-          <a className="btn btn-lg btn-cta" href="#profils" onClick={e => { e.preventDefault(); onExplore(); }}>Voir les profils</a>
+          <a className="btn btn-lg btn-cta" href={onExplore ? '#profils' : '/#profils'} onClick={onExplore ? e => { e.preventDefault(); onExplore(); } : undefined}>Voir les profils</a>
         </div>
       </section>
       <footer className="footer">

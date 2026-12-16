@@ -1,0 +1,43 @@
+/* ============================================================
+   Calendrier de réservation
+   ============================================================ */
+.cal {
+  margin-top: 2px; padding: 12px; border-radius: 16px;
+  background: var(--surface-2); border: 1px solid var(--line-2);
+  text-transform: none; letter-spacing: 0;
+}
+.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cal-title {
+  font-family: var(--font-display); font-size: 1.06rem; font-weight: 520; letter-spacing: -.01em;
+  text-transform: capitalize; color: var(--ink); line-height: 1.2;
+}
+.cal-nav {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  transition: border-color .2s, color .2s, background-color .2s, transform .25s var(--e);
+}
+.cal-nav:hover:not(:disabled) { border-color: color-mix(in srgb, var(--ink) 26%, transparent); color: var(--ink); transform: translateY(-1px); }
+.cal-nav:disabled { opacity: .3; cursor: not-allowed; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.cal-wd {
+  padding: 4px 0 6px; text-align: center; font-size: .58rem; font-weight: 750;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.cal-empty { aspect-ratio: 1 / 1; max-height: 40px; }
+.cal-day {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; max-height: 40px;
+  border-radius: 11px; border: 1px solid transparent;
+  font-size: .82rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1; color: var(--ink-2);
+  transition: background-color .2s, color .2s, border-color .2s, transform .25s var(--e), box-shadow .25s;
+}
+.cal-day:hover:not(:disabled):not(.on) { background: var(--surface); border-color: var(--line); color: var(--ink); transform: translateY(-1px); }
+.cal-day:disabled { opacity: .26; cursor: not-allowed; text-decoration: line-through; }
+.cal-day.today:not(.on)::after {
+  content: ''; position: absolute; bottom: 4px; left: 50%; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--gold);
+}
+.cal-day.on {
+  background: var(--brand); color: var(--on-brand); border-color: var(--brand);
+  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--brand) 80%, transparent);
+}
+.cal-day:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
